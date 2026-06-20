@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraveCart - Sign Up</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8f8f8 0%, #eaeaea 100%);
+            padding: 40px 20px;
+        }
+        
+        .login-card {
+            background: var(--bg-white);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05), 0 5px 15px rgba(0,0,0,0.03);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--brand-color), #ff7b89);
+        }
+
+        .login-logo {
+            font-size: 32px;
+            font-weight: 900;
+            font-style: italic;
+            color: var(--brand-color);
+            margin-bottom: 5px;
+            letter-spacing: -1px;
+        }
+
+        .login-subtitle {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+    </style>
+</head>
+<body class="login-body">
+
+    <div class="login-card">
+        <div class="login-logo">CraveCart</div>
+        <p class="login-subtitle">Create an account to start ordering your favorite food.</p>
+
+        <form action="UserSignupServlet" method="POST" class="login-form">
+            
+            <div class="input-group">
+                <input type="text" id="username" name="username" required placeholder=" ">
+                <label for="username">Username</label>
+            </div>
+
+            <div class="input-group">
+                <input type="email" id="email" name="email" required placeholder=" ">
+                <label for="email">Email Address</label>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" name="password" required placeholder=" ">
+                <label for="password">Password</label>
+            </div>
+
+            <div class="input-group">
+                <textarea id="address" name="address" required placeholder=" " rows="2"></textarea>
+                <label for="address">Delivery Address</label>
+            </div>
+
+            <button type="submit" class="btn-submit" style="margin-top: 10px;">
+                <span>Create Account</span>
+            </button>
+
+        </form>
+
+        <div style="margin-top: 25px; font-size: 14px; color: var(--text-muted);">
+            Already have an account? <a href="user_login.html" style="color: var(--brand-color); font-weight: 600;">Log in</a>
+            <br><br>
+            <a href="home" style="color: var(--text-muted); transition: color 0.2s;">&larr; Back to Home</a>
+        </div>
+    </div>
+
+</body>
+</html>
