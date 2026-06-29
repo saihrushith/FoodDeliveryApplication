@@ -92,6 +92,49 @@ public class OrderTableDaoImpl implements OrderTableDao {
     }
 
     @Override
+    public List<OrderTable> getOrdersByRestaurant(int restaurantId) {
+        List<OrderTable> orders = new ArrayList<>();
+        String query = "SELECT * FROM OrderTable WHERE RestaurantID = ? ORDER BY OrderDate DESC";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+            
+            pstmt.setInt(1, restaurantId);
+            ResultSet rs = pstmt.executeQuery();
+            
+            while (rs.next()) {
+                orders.add(new OrderTable(
+                        rs.getInt("OrderID"),
+                        rs.getInt("UserID"),
+                        rs.getInt("RestaurantID"),
+                        rs.getTimestamp("OrderDate"),
+                        rs.getDouble("TotalAmount"),
+                        rs.getString("Status"),
+                        rs.getString("PaymentMethod")
+                ));
+            }
+            
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return orders;
+    }
+
+    @Override
+    public void updateOrderStatus(int orderId, String status) {
+        String query = "UPDATE OrderTable SET Status=? WHERE OrderID=?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+            
+            pstmt.setString(1, status);
+            pstmt.setInt(2, orderId);
+            pstmt.executeUpdate();
+            
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
     public void updateOrder(OrderTable order) {
         String query = "UPDATE OrderTable SET UserID=?, RestaurantID=?, OrderDate=?, TotalAmount=?, Status=?, PaymentMethod=? WHERE OrderID=?";
         try (Connection conn = DBConnection.getConnection();

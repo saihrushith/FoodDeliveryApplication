@@ -32,6 +32,32 @@ public class UserDaoImpl implements UserDao {
     }
 
     @Override
+    public User getUserById(int userId) {
+        String query = "SELECT * FROM User WHERE UserID = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+            
+            pstmt.setInt(1, userId);
+            ResultSet rs = pstmt.executeQuery();
+            
+            if (rs.next()) {
+                return new User(
+                        rs.getInt("UserID"),
+                        rs.getString("Username"),
+                        rs.getString("Password"),
+                        rs.getString("Email"),
+                        rs.getString("Address"),
+                        null,
+                        rs.getTimestamp("CreatedAt")
+                );
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    @Override
     public User getUserByUsername(String username) {
         String query = "SELECT * FROM User WHERE Username = ?";
         try (Connection conn = DBConnection.getConnection();

@@ -166,6 +166,7 @@
                             </div>
                         </div>
                         <div class="admin-rest-actions">
+                            <a href="admin_orders?restaurantId=<%= r.getRestaurantId() %>" class="btn-action" style="background-color: #28a745; color: white;">View Orders</a>
                             <a href="admin_manage_menu?restaurantId=<%= r.getRestaurantId() %>" class="btn-action btn-manage">Manage Menu</a>
                             <a href="admin_edit_restaurant?restaurantId=<%= r.getRestaurantId() %>" class="btn-action btn-edit">Edit Details</a>
                         </div>

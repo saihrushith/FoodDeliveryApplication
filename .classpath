@@ -15,5 +15,7 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry kind="lib" path="src/main/webapp/WEB-INF/lib/jbcrypt-0.4.jar"/>
+	<classpathentry kind="lib" path="D:/Software/apache-tomcat-10.1.55-windows-x64/apache-tomcat-10.1.55/lib/servlet-api.jar"/>
+	<classpathentry kind="lib" path="D:/Software/apache-tomcat-10.1.55-windows-x64/apache-tomcat-10.1.55/lib/jsp-api.jar"/>
 	<classpathentry kind="output" path="build/classes"/>
 </classpath>

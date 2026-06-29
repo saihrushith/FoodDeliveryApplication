@@ -67,4 +67,8 @@ public class CartItem {
     public void setImagePath(String imagePath) {
         this.imagePath = imagePath;
     }
+
+    public double getTotalPrice() {
+        return price * quantity;
+    }
 }

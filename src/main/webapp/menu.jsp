@@ -5,6 +5,7 @@
 <%
     Restaurant restaurant = (Restaurant) request.getAttribute("restaurant");
     List<Menu> menuList = (List<Menu>) request.getAttribute("menuList");
+    Integer cartRestaurantId = (Integer) session.getAttribute("restaurantId");
 %>
 <!DOCTYPE html>
 <html lang="en">
@@ -221,12 +222,18 @@
                                 <span class="menu-price">₹<%= item.getPrice() %></span>
                             <% } %>
                         </div>
-                        <form action="AddToCartServlet" method="POST" style="margin: 0;">
+                        <form action="cart" method="POST" style="margin: 0;"
+                            <% if (cartRestaurantId != null && cartRestaurantId != restaurant.getRestaurantId()) { %>
+                                onsubmit="return confirm('Your cart contains items from another restaurant. If you add this item, your previous cart will be cleared. Do you want to start afresh?');"
+                            <% } %>
+                        >
+                            <input type="hidden" name="action" value="add">
                             <input type="hidden" name="menuId" value="<%= item.getMenuId() %>">
                             <input type="hidden" name="restaurantId" value="<%= restaurant.getRestaurantId() %>">
-                            <input type="hidden" name="itemName" value="<%= item.getItemName() %>">
-                            <input type="hidden" name="price" value="<%= item.getPrice() %>">
-                            <input type="hidden" name="discount" value="<%= item.getDiscount() %>">
+                            <input type="hidden" name="name" value="<%= item.getItemName() %>">
+                            <% double finalPrice = item.getPrice() - (item.getPrice() * item.getDiscount() / 100.0); %>
+                            <input type="hidden" name="price" value="<%= finalPrice %>">
+                            <input type="hidden" name="quantity" value="1">
                             <input type="hidden" name="imagePath" value="<%= item.getImagePath() %>">
                             <button type="submit" class="add-to-cart-btn">ADD +</button>
                         </form>

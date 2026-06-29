@@ -12,6 +12,7 @@ public class Menu {
     private String category;
     private String imagePath;
     private int discount;
+    private String restaurantName; // Added for search results to display restaurant name
     private Date createdAt;
     private Date updatedAt;
     private Date deletedAt;
@@ -104,6 +105,14 @@ public class Menu {
 
     public void setDiscount(int discount) {
         this.discount = discount;
+    }
+
+    public String getRestaurantName() {
+        return restaurantName;
+    }
+
+    public void setRestaurantName(String restaurantName) {
+        this.restaurantName = restaurantName;
     }
 
     public Date getCreatedAt() {

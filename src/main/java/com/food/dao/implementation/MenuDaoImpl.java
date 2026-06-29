@@ -97,6 +97,42 @@ public class MenuDaoImpl implements MenuDao {
         }
         return menus;
     }
+    @Override
+    public List<Menu> searchMenusByKeyword(String keyword) {
+        List<Menu> menus = new ArrayList<>();
+        String query = "SELECT m.*, r.Name AS RestaurantName FROM Menu m JOIN Restaurant r ON m.RestaurantID = r.RestaurantID WHERE m.ItemName LIKE ? OR m.Category LIKE ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+            
+            String searchPattern = "%" + keyword + "%";
+            pstmt.setString(1, searchPattern);
+            pstmt.setString(2, searchPattern);
+            ResultSet rs = pstmt.executeQuery();
+            
+            while (rs.next()) {
+                Menu menu = new Menu(
+                        rs.getInt("MenuID"),
+                        rs.getInt("RestaurantID"),
+                        rs.getString("ItemName"),
+                        rs.getString("Description"),
+                        rs.getDouble("Price"),
+                        rs.getBoolean("IsAvailable"),
+                        rs.getString("Category"),
+                        rs.getString("ImagePath"),
+                        rs.getInt("Discount"),
+                        rs.getTimestamp("CreatedAt"),
+                        rs.getTimestamp("UpdatedAt"),
+                        rs.getTimestamp("DeletedAt")
+                );
+                menu.setRestaurantName(rs.getString("RestaurantName"));
+                menus.add(menu);
+            }
+            
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return menus;
+    }
 
     @Override
     public void updateMenu(Menu menu) {

@@ -36,6 +36,7 @@
                 <% User loggedInUser = (User) session.getAttribute("loggedInUser"); %>
                 
                 <% if (loggedInUser != null) { %>
+                    <a href="cart.jsp" style="font-weight: 600; color: #ef4f5f; text-decoration: none; margin-right: 15px; font-size: 16px;">🛒 Cart</a>
                     <!-- Logged In User Profile -->
                     <div class="user-profile-dropdown" style="position: relative; display: inline-block;">
                         <div class="profile-trigger" style="display: flex; align-items: center; gap: 10px; cursor: pointer;" onclick="toggleDropdown()">
@@ -45,6 +46,7 @@
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top: 2px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </div>
                         <div class="dropdown-menu" id="userDropdown" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 10px; border-radius: 8px; overflow: hidden; width: 200px; z-index: 100; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 1px solid #eee;">
+                            <a href="orderHistory" style="display: block; padding: 12px 20px; color: #1c1c1c; border-bottom: 1px solid #eee; text-decoration: none; transition: background 0.2s;">Orders</a>
                             <a href="#" onclick="openEditProfileModal()" style="display: block; padding: 12px 20px; color: #1c1c1c; border-bottom: 1px solid #eee; text-decoration: none; transition: background 0.2s;">✎ Edit Profile</a>
                             <a href="LogoutServlet" style="display: block; padding: 12px 20px; color: #ef4f5f; text-decoration: none; transition: background 0.2s;">Log out</a>
                         </div>
@@ -158,60 +160,82 @@
             <!-- Inspiration Carousel -->
             <h2 class="section-title">Inspiration for your first order</h2>
             <div class="carousel-wrapper">
-                <div class="carousel-item">
-                    <div class="circle-img-wrapper"><img class="circle-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=200&fit=crop" style="object-fit: cover;" alt="Biryani"></div>
-                    <span class="carousel-title">Biryani</span>
-                </div>
-                <div class="carousel-item">
-                    <div class="circle-img-wrapper"><img class="circle-img" src="https://b.zmtcdn.com/data/dish_images/197987b7ebcd1ee08f8c25ea4e77e20f1634731334.png" alt="Chicken"></div>
-                    <span class="carousel-title">Chicken</span>
-                </div>
-                <div class="carousel-item">
-                    <div class="circle-img-wrapper"><img class="circle-img" src="https://b.zmtcdn.com/data/o2_assets/d0bd7c9405ac87f6aa65e31fe55800941632716575.png" alt="Pizza"></div>
-                    <span class="carousel-title">Pizza</span>
-                </div>
-                <div class="carousel-item">
-                    <div class="circle-img-wrapper"><img class="circle-img" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=200&fit=crop" style="object-fit: cover;" alt="Healthy"></div>
-                    <span class="carousel-title">Healthy</span>
-                </div>
-                <div class="carousel-item">
-                    <div class="circle-img-wrapper"><img class="circle-img" src="https://b.zmtcdn.com/data/o2_assets/52eb9796bb9bcf0eba64c643349e97211634401116.png" alt="Veg Meal"></div>
-                    <span class="carousel-title">Veg Meal</span>
-                </div>
-                <div class="carousel-item">
-                    <div class="circle-img-wrapper"><img class="circle-img" src="https://b.zmtcdn.com/data/o2_assets/e444ade83eb22360b6ca79e6e777955f1632716661.png" alt="Thali"></div>
-                    <span class="carousel-title">Thali</span>
-                </div>
+                <a href="search?keyword=Biryani" style="text-decoration: none; color: inherit;">
+                    <div class="carousel-item">
+                        <div class="circle-img-wrapper"><img class="circle-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=200&fit=crop" style="object-fit: cover;" alt="Biryani"></div>
+                        <span class="carousel-title">Biryani</span>
+                    </div>
+                </a>
+                <a href="search?keyword=Chicken" style="text-decoration: none; color: inherit;">
+                    <div class="carousel-item">
+                        <div class="circle-img-wrapper"><img class="circle-img" src="https://b.zmtcdn.com/data/dish_images/197987b7ebcd1ee08f8c25ea4e77e20f1634731334.png" alt="Chicken"></div>
+                        <span class="carousel-title">Chicken</span>
+                    </div>
+                </a>
+                <a href="search?keyword=Pizza" style="text-decoration: none; color: inherit;">
+                    <div class="carousel-item">
+                        <div class="circle-img-wrapper"><img class="circle-img" src="https://b.zmtcdn.com/data/o2_assets/d0bd7c9405ac87f6aa65e31fe55800941632716575.png" alt="Pizza"></div>
+                        <span class="carousel-title">Pizza</span>
+                    </div>
+                </a>
+                <a href="search?keyword=Healthy" style="text-decoration: none; color: inherit;">
+                    <div class="carousel-item">
+                        <div class="circle-img-wrapper"><img class="circle-img" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=200&fit=crop" style="object-fit: cover;" alt="Healthy"></div>
+                        <span class="carousel-title">Healthy</span>
+                    </div>
+                </a>
+                <a href="search?keyword=Veg" style="text-decoration: none; color: inherit;">
+                    <div class="carousel-item">
+                        <div class="circle-img-wrapper"><img class="circle-img" src="https://b.zmtcdn.com/data/o2_assets/52eb9796bb9bcf0eba64c643349e97211634401116.png" alt="Veg Meal"></div>
+                        <span class="carousel-title">Veg Meal</span>
+                    </div>
+                </a>
+                <a href="search?keyword=Thali" style="text-decoration: none; color: inherit;">
+                    <div class="carousel-item">
+                        <div class="circle-img-wrapper"><img class="circle-img" src="https://b.zmtcdn.com/data/o2_assets/e444ade83eb22360b6ca79e6e777955f1632716661.png" alt="Thali"></div>
+                        <span class="carousel-title">Thali</span>
+                    </div>
+                </a>
             </div>
 
             <!-- Top Brands Carousel -->
             <h2 class="section-title">Top brands for you</h2>
             <div class="carousel-wrapper" style="margin-bottom: 60px;">
-                <div class="carousel-item">
-                    <div class="circle-img-wrapper"><img class="circle-img" style="object-fit: contain; padding: 15px;" src="https://b.zmtcdn.com/data/brand_creatives/logos/2aa77cff41af7cdb4ec59574d238f78e_1575883799.png" alt="La Pino'z Pizza"></div>
-                    <span class="carousel-title">La Pino'z Pizza</span>
-                    <span class="carousel-subtitle">53 min</span>
-                </div>
-                <div class="carousel-item">
-                    <div class="circle-img-wrapper"><img class="circle-img" src="https://b.zmtcdn.com/data/brand_creatives/logos/775f928725d1a9dd80422632de22c224_1611376239.png" alt="McDonald's"></div>
-                    <span class="carousel-title">McDonald's</span>
-                    <span class="carousel-subtitle">44 min</span>
-                </div>
-                <div class="carousel-item">
-                    <div class="circle-img-wrapper"><img class="circle-img" style="object-fit: contain; padding: 25px;" src="https://b.zmtcdn.com/data/brand_creatives/logos/1a985408ca7ad8fd097f2c47db9c5cb6_1611252598.png?output-format=webp" alt="Domino's"></div>
-                    <span class="carousel-title">Domino's Pizza</span>
-                    <span class="carousel-subtitle">58 min</span>
-                </div>
-                <div class="carousel-item">
-                    <div class="circle-img-wrapper"><img class="circle-img" src="https://b.zmtcdn.com/data/brand_creatives/logos/80c09d718acddee05a655eb378bb442f_1617875125.png" alt="KFC"></div>
-                    <span class="carousel-title">KFC</span>
-                    <span class="carousel-subtitle">58 min</span>
-                </div>
-                <div class="carousel-item">
-                    <div class="circle-img-wrapper"><img class="circle-img" style="object-fit: cover;" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=200&fit=crop" alt="Empire"></div>
-                    <span class="carousel-title" style="text-align: center; font-size: 16px;">Empire Restaurant<br>- Since 1966</span>
-                    <span class="carousel-subtitle">52 min</span>
-                </div>
+                <a href="MenuServlet?restaurantId=7" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="carousel-item">
+                        <div class="circle-img-wrapper"><img class="circle-img" style="object-fit: contain; padding: 15px;" src="https://b.zmtcdn.com/data/brand_creatives/logos/2aa77cff41af7cdb4ec59574d238f78e_1575883799.png" alt="La Pino'z Pizza"></div>
+                        <span class="carousel-title">La Pino'z Pizza</span>
+                        <span class="carousel-subtitle">53 min</span>
+                    </div>
+                </a>
+                <a href="MenuServlet?restaurantId=8" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="carousel-item">
+                        <div class="circle-img-wrapper"><img class="circle-img" src="https://b.zmtcdn.com/data/brand_creatives/logos/775f928725d1a9dd80422632de22c224_1611376239.png" alt="McDonald's"></div>
+                        <span class="carousel-title">McDonald's</span>
+                        <span class="carousel-subtitle">44 min</span>
+                    </div>
+                </a>
+                <a href="MenuServlet?restaurantId=9" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="carousel-item">
+                        <div class="circle-img-wrapper"><img class="circle-img" style="object-fit: contain; padding: 25px;" src="https://b.zmtcdn.com/data/brand_creatives/logos/1a985408ca7ad8fd097f2c47db9c5cb6_1611252598.png?output-format=webp" alt="Domino's"></div>
+                        <span class="carousel-title">Domino's Pizza</span>
+                        <span class="carousel-subtitle">58 min</span>
+                    </div>
+                </a>
+                <a href="MenuServlet?restaurantId=10" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="carousel-item">
+                        <div class="circle-img-wrapper"><img class="circle-img" src="https://b.zmtcdn.com/data/brand_creatives/logos/80c09d718acddee05a655eb378bb442f_1617875125.png" alt="KFC"></div>
+                        <span class="carousel-title">KFC</span>
+                        <span class="carousel-subtitle">58 min</span>
+                    </div>
+                </a>
+                <a href="MenuServlet?restaurantId=11" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="carousel-item">
+                        <div class="circle-img-wrapper"><img class="circle-img" style="object-fit: cover;" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=200&fit=crop" alt="Empire"></div>
+                        <span class="carousel-title" style="text-align: center; font-size: 16px;">Empire Restaurant<br>- Since 1966</span>
+                        <span class="carousel-subtitle">52 min</span>
+                    </div>
+                </a>
             </div>
 
             <!-- Restaurant Grid -->
